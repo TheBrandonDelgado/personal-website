@@ -174,12 +174,13 @@ test("renders the installment financing proof with only the recorded facts", () 
   expect(screen.getByText("Checkout · Sazmining, September–October 2026")).toBeInTheDocument();
   expect(screen.queryByText(/financing total label is clearer/i)).not.toBeInTheDocument();
   expect(
-    screen.getByText(/installments count toward the customer's account standing in the billing service/i),
+    screen.getByText(
+      /installments count toward the customer's account standing in the billing service\. In November 2026 those schedules started billing on the monthly invoice/i,
+    ),
   ).toBeInTheDocument();
   expect(screen.getByText(/payment-canceled decision/i)).toBeInTheDocument();
   expect(screen.getByText(/emails accounts receivable/i)).toBeInTheDocument();
   const text = document.body.textContent ?? "";
-  expect(text).not.toMatch(/monthly invoice/i);
   expect(text).not.toMatch(/kentucky/i);
 });
 

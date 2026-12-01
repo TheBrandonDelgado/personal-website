@@ -213,7 +213,7 @@ for (const snippet of [
   "finance or pay-in-full choice.",
   "merged the duplicate listings and retired them.",
   "Checkout · Sazmining, September–October 2026",
-  "account standing in the billing service.",
+  "account standing in the billing service. In November 2026 those schedules started billing on the monthly invoice.",
   "payment-canceled decision that flags the order for manual review and emails accounts receivable.",
 ]) {
   if (!financing.includes(snippet)) {
