@@ -215,7 +215,7 @@ export const subpages: readonly Subpage[] = [
       {
         heading: "The result",
         paragraphs: [
-          "Each financed unit has an installment schedule, with due-date rules and resale and payoff handling. Installments count toward the customer's account standing in the billing service.",
+          "Each financed unit has an installment schedule, with due-date rules and resale and payoff handling. Installments count toward the customer's account standing in the billing service. In November 2026 those schedules started billing on the monthly invoice.",
           "I added a payment-canceled decision that flags the order for manual review and emails accounts receivable.",
         ],
       },
