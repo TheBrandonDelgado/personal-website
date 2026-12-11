@@ -214,4 +214,5 @@ test("publishes every route in the sitemap and keeps share metadata", () => {
   expect(html).toContain('rel="canonical"');
   expect(html).toContain("https://brandon-delgado.com/og.jpg");
   expect(html).toContain('href="/favicon.ico"');
+  expect(html).toContain('<meta name="theme-color" content="#08080a" />');
 });

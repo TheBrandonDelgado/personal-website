@@ -116,6 +116,9 @@ for (const page of publishedPages) {
   if (/20\d{2}[–-]\s*(<|·)/.test(rendered.html)) {
     throw new Error(`Open-ended year range in ${page.path}`);
   }
+  if (!file.includes('<meta name="theme-color" content="#08080a" />')) {
+    throw new Error(`Prerendered HTML for ${page.path} is missing the theme-color`);
+  }
   pages.push({ path: page.path, html: file, title: rendered.meta.title });
 }
 

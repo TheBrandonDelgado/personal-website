@@ -30,6 +30,19 @@
   background-size: 180px 180px;
 }
 
+/* Safari 26+ tints toolbar chrome from a fixed edge bar, not theme-color.
+   This bar is the page color and sits under the grain, so the page looks the same. */
+.safari-chrome {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  height: 8px;
+  background-color: #08080a;
+  pointer-events: none;
+}
+
 .vignette {
   position: fixed;
   inset: 0;
