@@ -13,6 +13,7 @@ export default function App({ initialPath = "/" }: { initialPath?: string }) {
       <a href="#content" className="skip-link">
         Skip to content
       </a>
+      <div className="safari-chrome" aria-hidden="true" />
       <div className="vignette" aria-hidden="true" />
       <div className="grain" aria-hidden="true" />
       <SiteHeader />
