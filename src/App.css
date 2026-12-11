@@ -40,8 +40,11 @@
 
 .hero {
   --horizon: 0px;
+  min-height: 100vh;
+  min-height: 100dvh;
   min-height: 100svh;
   padding-top: calc(4rem + env(safe-area-inset-top, 0px) + 2.75rem);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 /* The horizon lives in the band under the intro, so the beam cannot strike
@@ -233,6 +236,8 @@
     --horizon: 64%;
     display: block;
     min-height: max(100vh, 980px);
+    min-height: max(100dvh, 980px);
+    min-height: max(100svh, 980px);
     padding-top: 0;
   }
 
@@ -356,6 +361,42 @@
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
+  }
+}
+
+/* Folded phones only. Wider layouts keep the shared rules above. */
+@media (max-width: 479px) {
+  .hero-title {
+    text-align: left;
+  }
+
+  .hero-kicker {
+    letter-spacing: 0.22em;
+    color: #8d877d;
+  }
+
+  .hero-kicker-place {
+    display: block;
+  }
+
+  .hero-title .sweep,
+  .hero-title .ember-type {
+    /* Tracks the text column so the first line fills it without wrapping. */
+    font-size: clamp(48px, calc((100vw - 2.5rem) / 5.15), 96px);
+    white-space: nowrap;
+  }
+
+  .hero-chips {
+    gap: 6px;
+  }
+
+  .hero-chip {
+    border-color: rgba(141, 135, 125, 0.5);
+    color: #8d877d;
+    padding: 1px 6px;
+    font-size: 10.5px;
+    letter-spacing: 0.03em;
+    line-height: 1.4;
   }
 }
 

@@ -118,8 +118,12 @@ export default function HomePage() {
         <div className="hero-title safe-x relative z-10 text-center">
           <h1 className="font-serif font-normal tracking-[-0.025em]">
             <span className="sr-only">Brandon Delgado, </span>
-            <span className="mb-4 block font-mono text-[12px] uppercase tracking-[0.34em] text-glow lg:mb-6 lg:text-[13px]">
+            <span className="mb-4 block font-mono text-[12px] uppercase tracking-[0.34em] text-glow max-[479px]:hidden lg:mb-6 lg:text-[13px]">
               Senior Full-Stack Engineer · Austin, TX{" "}
+            </span>
+            <span className="hero-kicker mb-4 block font-mono text-[12px] uppercase tracking-[0.34em] text-glow min-[480px]:hidden lg:mb-6 lg:text-[13px]">
+              <span className="hero-kicker-role">Senior Full-Stack Engineer</span>
+              <span className="hero-kicker-place">Austin, TX</span>
             </span>
             <span className="sweep block text-[64px] leading-[0.84] min-[420px]:text-[78px] lg:text-[clamp(84px,11.6vw,188px)]">
               What I hold to,{" "}
@@ -138,12 +142,12 @@ export default function HomePage() {
           </p>
           <ul
             aria-label="Core stack"
-            className="mt-4 flex list-none flex-wrap gap-2 lg:justify-center"
+            className="hero-chips mt-4 flex list-none flex-wrap gap-2 lg:justify-center"
           >
             {heroStack.map((item) => (
               <li
                 key={item}
-                className="border border-ember/40 px-2.5 py-1 font-mono text-[12px] tracking-[0.08em] text-glow"
+                className="hero-chip border border-ember/40 px-2.5 py-1 font-mono text-[12px] tracking-[0.08em] text-glow"
               >
                 {item}
               </li>
