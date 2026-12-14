@@ -404,12 +404,26 @@
   }
 
   .hero-chip {
-    border-color: rgba(141, 135, 125, 0.5);
-    color: #8d877d;
+    border-color: rgba(157, 151, 141, 0.65);
+    color: #9d978d;
     padding: 1px 6px;
     font-size: 10.5px;
     letter-spacing: 0.03em;
     line-height: 1.4;
+  }
+}
+
+/* Tablet: kicker and headline share the paragraph's left edge.
+   The one-line kicker stays. lg (1024px) keeps the centered desktop hero. */
+@media (min-width: 480px) and (max-width: 1023px) {
+  .hero-title {
+    text-align: left;
+  }
+
+  .hero-intro {
+    margin-left: 0;
+    margin-right: 0;
+    max-width: none;
   }
 }
 
