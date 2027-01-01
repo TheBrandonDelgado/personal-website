@@ -3,6 +3,8 @@ import { heroStack } from "../data/data";
 import {
   FINANCING_LINE,
   FINANCING_PATH,
+  REFERRALS_LINE,
+  REFERRALS_PATH,
   INTRO_EMPHASIS,
   INTRO_LEAD,
   INTRO_TAIL,
@@ -210,11 +212,18 @@ export default function HomePage() {
               </h2>
               <ProofCard name={principle.proofName} line={principle.proofLine} href={principle.path} />
               {principle.path === "/proof/commerce-rebuild" ? (
-                <ProofCard
-                  name="Installment financing"
-                  line={FINANCING_LINE}
-                  href={FINANCING_PATH}
-                />
+                <>
+                  <ProofCard
+                    name="Installment financing"
+                    line={FINANCING_LINE}
+                    href={FINANCING_PATH}
+                  />
+                  <ProofCard
+                    name="Customer referrals"
+                    line={REFERRALS_LINE}
+                    href={REFERRALS_PATH}
+                  />
+                </>
               ) : null}
             </div>
           </section>

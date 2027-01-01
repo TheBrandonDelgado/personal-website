@@ -8,6 +8,8 @@ import {
   CLOSING_LINE,
   FINANCING_LINE,
   FINANCING_PATH,
+  REFERRALS_LINE,
+  REFERRALS_PATH,
   HOME_DESCRIPTION,
   INTRO_EMPHASIS,
   INTRO_LEAD,
@@ -180,6 +182,50 @@ test("renders the installment financing proof with only the recorded facts", () 
   ).toBeInTheDocument();
   expect(screen.getByText(/payment-canceled decision/i)).toBeInTheDocument();
   expect(screen.getByText(/emails accounts receivable/i)).toBeInTheDocument();
+  const text = document.body.textContent ?? "";
+  expect(text).not.toMatch(/kentucky/i);
+});
+
+test("links customer referrals from home, commerce, and financing", () => {
+  const home = render(<App />);
+  expect(screen.getByRole("heading", { level: 3, name: "The proof · Customer referrals" })).toBeInTheDocument();
+  expect(screen.getByText(REFERRALS_LINE)).toBeInTheDocument();
+  const homeLinks = screen.getAllByRole("link", { name: "Read the full proof →" });
+  expect(homeLinks.some((link) => link.getAttribute("href") === REFERRALS_PATH)).toBe(true);
+  home.unmount();
+
+  const commerce = render(<App initialPath="/proof/commerce-rebuild" />);
+  expect(
+    screen.getByRole("link", { name: "Customer referrals, from checkout to loyalty credit" }),
+  ).toHaveAttribute("href", REFERRALS_PATH);
+  commerce.unmount();
+
+  render(<App initialPath={FINANCING_PATH} />);
+  expect(
+    screen.getByRole("link", { name: "Customer referrals, from checkout to loyalty credit →" }),
+  ).toHaveAttribute("href", REFERRALS_PATH);
+});
+
+test("renders the customer referrals proof with only the recorded facts", () => {
+  render(<App initialPath={REFERRALS_PATH} />);
+  expect(screen.getByRole("heading", { level: 1, name: REFERRALS_LINE })).toBeInTheDocument();
+  expect(screen.getByRole("heading", { level: 2, name: /the problem/i })).toBeInTheDocument();
+  expect(screen.getByRole("heading", { level: 2, name: /what i built/i })).toBeInTheDocument();
+  expect(screen.getByRole("heading", { level: 2, name: /the rollout/i })).toBeInTheDocument();
+  expect(screen.getByRole("heading", { level: 2, name: /the outcome/i })).toBeInTheDocument();
+  expect(screen.getByText("Referrals · Sazmining, December 2026")).toBeInTheDocument();
+  expect(
+    screen.getByText(
+      /hardware hosting and managed infrastructure company, wanted existing customers to recommend it to friends/i,
+    ),
+  ).toBeInTheDocument();
+  expect(screen.getByText(/shareable links that automatically apply the code/i)).toBeInTheDocument();
+  expect(screen.getByText(/safeguards against self-referrals and repeated code guessing/i)).toBeInTheDocument();
+  expect(screen.getByText(/canceled, refunded, or transferred/i)).toBeInTheDocument();
+  expect(screen.getByText(/distinguish them from promotional discounts/i)).toBeInTheDocument();
+  expect(screen.getByText(/built to the designer's screens/i)).toBeInTheDocument();
+  expect(screen.getByText(/quiet \(codes and links worked without being advertised\)/i)).toBeInTheDocument();
+  expect(screen.getByText(/December 11, 2026, one week after work began/i)).toBeInTheDocument();
   const text = document.body.textContent ?? "";
   expect(text).not.toMatch(/kentucky/i);
 });

@@ -159,6 +159,7 @@ const required = [
   "dist/Brandon-Delgado-Resume.pdf",
   "dist/proof/hardware-dispatch/index.html",
   "dist/proof/installment-financing/index.html",
+  "dist/proof/customer-referrals/index.html",
 ];
 
 for (const rel of required) {
@@ -182,6 +183,8 @@ for (const snippet of [
   "Led store.sazmining.com from initial scaffolding to production.",
   "0% financing at checkout. One listing, one stock pool.",
   'href="/proof/installment-financing"',
+  "Customer referrals, from checkout to loyalty credit.",
+  'href="/proof/customer-referrals"',
   "Real-time earnings and direct payouts for hundreds of customers.",
   "https://brandon-delgado.com/og.jpg",
   '"@type": "Person"',
@@ -203,6 +206,9 @@ if (
 if (!commerce.includes('href="/proof/installment-financing"')) {
   throw new Error("Commerce HTML is missing the installment financing link");
 }
+if (!commerce.includes('href="/proof/customer-referrals"')) {
+  throw new Error("Commerce HTML is missing the customer referrals link");
+}
 
 const financing = readFileSync(resolve(root, "dist/proof/installment-financing/index.html"), "utf8");
 for (const snippet of [
@@ -221,6 +227,29 @@ for (const snippet of [
 ]) {
   if (!financing.includes(snippet)) {
     throw new Error(`Financing HTML is missing ${snippet}`);
+  }
+}
+if (!financing.includes('href="/proof/customer-referrals"')) {
+  throw new Error("Financing HTML is missing the customer referrals link");
+}
+
+const referrals = readFileSync(resolve(root, "dist/proof/customer-referrals/index.html"), "utf8");
+for (const snippet of [
+  "<title>Customer referrals, from checkout to loyalty credit — Brandon Delgado</title>",
+  'rel="canonical" href="https://brandon-delgado.com/proof/customer-referrals"',
+  "Customer referrals, from checkout to loyalty credit.",
+  "Referrals · Sazmining, December 2026",
+  "hardware hosting and managed infrastructure company",
+  "shareable links that automatically apply the code to a friend",
+  "safeguards against self-referrals and repeated code guessing.",
+  "canceled, refunded, or transferred.",
+  "distinguish them from promotional discounts",
+  "built to the designer",
+  "quiet (codes and links worked without being advertised)",
+  "December 11, 2026, one week after work began",
+]) {
+  if (!referrals.includes(snippet)) {
+    throw new Error(`Referrals HTML is missing ${snippet}`);
   }
 }
 

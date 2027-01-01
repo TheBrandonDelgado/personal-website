@@ -157,6 +157,10 @@ export const FINANCING_PATH = "/proof/installment-financing";
 
 export const FINANCING_LINE = "0% financing at checkout. One listing, one stock pool.";
 
+export const REFERRALS_PATH = "/proof/customer-referrals";
+
+export const REFERRALS_LINE = "Customer referrals, from checkout to loyalty credit.";
+
 function proofKicker(principle: Principle): string {
   return `${principle.numeral}  ·  ${principle.statement}  ·  Sazmining, 2024–present`;
 }
@@ -183,6 +187,7 @@ export const subpages: readonly Subpage[] = [
         ],
         links: [
           { href: FINANCING_PATH, label: "Installment financing at checkout" },
+          { href: REFERRALS_PATH, label: "Customer referrals, from checkout to loyalty credit" },
           { href: store.link, label: "store.sazmining.com" },
         ],
       },
@@ -217,6 +222,48 @@ export const subpages: readonly Subpage[] = [
         paragraphs: [
           "Each financed unit has an installment schedule, with due-date rules and resale and payoff handling. Installments count toward the customer's account standing in the billing service. In November 2026 those schedules started billing on the monthly invoice.",
           "I added a payment-canceled decision that flags the order for manual review and emails accounts receivable.",
+        ],
+      },
+    ],
+    links: [{ href: store.link, label: "store.sazmining.com" }],
+    next: { href: REFERRALS_PATH, label: "Customer referrals, from checkout to loyalty credit →" },
+  },
+  {
+    path: REFERRALS_PATH,
+    title: "Customer referrals, from checkout to loyalty credit — Brandon Delgado",
+    description:
+      "How Brandon Delgado built and launched customer referrals at Sazmining, from checkout discounts to loyalty credit.",
+    ogType: "article",
+    kicker: "Referrals · Sazmining, December 2026",
+    headline: "Customer referrals, from checkout to loyalty credit.",
+    serif: REFERRALS_LINE,
+    blocks: [
+      {
+        heading: "The problem",
+        paragraphs: [
+          "Sazmining, a hardware hosting and managed infrastructure company, wanted existing customers to recommend it to friends. I needed to give first-time buyers a discount when they used a friend's code and reward the customer who referred them, while keeping checkout, accounting, and loyalty consistent across the live store and several backend services.",
+        ],
+      },
+      {
+        heading: "What I built",
+        paragraphs: [
+          "Referral codes for existing customers and shareable links that automatically apply the code to a friend's cart.",
+          "A first-time-customer checkout discount, with eligibility checked again at checkout and safeguards against self-referrals and repeated code guessing.",
+          "Order attribution and loyalty credit for the referring customer, which stops counting if the purchase is canceled, refunded, or transferred.",
+          "A separate accounting entry for referral discounts, so finance can distinguish them from promotional discounts, plus order emails that name the referral.",
+          "A dashboard Referrals page, built to the designer's screens, where customers share their code and see referrals and loyalty progress, plus an admin view for support.",
+        ],
+      },
+      {
+        heading: "The rollout",
+        paragraphs: [
+          "I built the receiving backend and accounting changes first so no service would drop a referral it didn't understand. An early checkout change showed referral wording in the store too soon, and I hid it behind a switch the same day. The store then moved through three modes: off; quiet (codes and links worked without being advertised); and open to everyone. Preview users got codes and the dashboard page through a separate feature flag. Either earlier mode could be restored with a one-line change and a deploy.",
+        ],
+      },
+      {
+        heading: "The outcome",
+        paragraphs: [
+          "Launched to customers December 11, 2026, one week after work began, connecting referrals across storefront, checkout, accounting, loyalty, and the customer dashboard.",
         ],
       },
     ],
