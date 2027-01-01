@@ -115,6 +115,11 @@
   status = 200
 
 [[redirects]]
+  from = "/proof/customer-referrals"
+  to = "/proof/customer-referrals/index.html"
+  status = 200
+
+[[redirects]]
   from = "/proof/earnings-integration"
   to = "/proof/earnings-integration/index.html"
   status = 200
